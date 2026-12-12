@@ -2,6 +2,7 @@
 import { site } from '../site.config';
 
 const chat = site.chatUrl;
+const authOrigin = site.authUrl || chat;
 ---
 <div class="community-bar">
   <div class="container community-bar__inner">
@@ -11,14 +12,14 @@ const chat = site.chatUrl;
       <a href={chat}>{site.rocketUrl ? 'Mattermost' : 'Chat'}</a>
       {site.rocketUrl && <a href={site.rocketUrl}>Rocket.Chat</a>}
     </nav>
-    <div data-osai-auth data-chat={chat}>
+    <div data-osai-auth data-auth-origin={authOrigin}>
       <span data-osai-guest>
-        <a data-osai-signin href={chat + '/sso/signin'}>Sign in</a>
-        <a data-osai-signup href={chat + '/sso/signup'}>Create account</a>
+        <a data-osai-signin href={authOrigin + '/sso/signin'}>Sign in</a>
+        <a data-osai-signup href={authOrigin + '/sso/signup'}>Create account</a>
       </span>
       <span data-osai-member hidden>
-        <a data-osai-account href={chat + '/sso/account'}><span data-osai-name></span></a>
-        <a data-osai-signout href={chat + '/sso/signout'}>Sign out</a>
+        <a data-osai-account href={authOrigin + '/sso/account'}><span data-osai-name></span></a>
+        <a data-osai-signout href={authOrigin + '/sso/signout'}>Sign out</a>
       </span>
     </div>
   </div>
@@ -33,7 +34,7 @@ const chat = site.chatUrl;
   function updateLinks() {
     for (const [action, endpoint] of [['signin', 'signin'], ['signup', 'signup'], ['signout', 'signout']]) {
       const link = auth.querySelector<HTMLAnchorElement>('[data-osai-' + action + ']')!;
-      const url = new URL('/sso/' + endpoint, auth.dataset.chat);
+      const url = new URL('/sso/' + endpoint, auth.dataset.authOrigin);
       url.searchParams.set('return', location.href);
       link.href = url.href;
     }

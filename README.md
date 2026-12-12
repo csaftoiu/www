@@ -72,3 +72,26 @@ The user service in `deploy/osai-www.service` serves the release at `~/osai-www/
 Keep `~/osai-sso/www.env` mode 0600. Set `OSAI_SSO_CLIENT_ID` and `OSAI_SSO_CLIENT_SECRET` from the trusted Mattermost OAuth client. Its callback is `https://osai-defense.zapto.org/auth/osai/callback`. Set `OSAI_CHAT_BACKEND_URL=http://127.0.0.1:8872` for direct access to the Chat server and `OSAI_ADMIN_MM_ID` to the verified administrator's immutable Chat user ID. The separate `OSAI_WWW_URL`, `OSAI_FORUM_URL`, and `OSAI_CHAT_URL` origins allow isolated HTTPS bench deployments.
 
 When Rocket.Chat is ready, set `PUBLIC_ROCKET_URL=https://osai-defense-rocket.zapto.org` during the build to show both chat links. Set `OSAI_ROCKET_URL` to the same origin at runtime to permit OAuth returns to it. Until then, leave both unset.
+
+### osaid.io release
+
+Build the new hostname in a separate release directory. Supply these public
+settings when running the build:
+
+    PUBLIC_SITE_URL=https://osaid.io
+    PUBLIC_AUTH_URL=https://auth.osaid.io
+    PUBLIC_FORUM_URL=https://forum.osaid.io
+    PUBLIC_CHAT_URL=https://mm.osaid.io
+    PUBLIC_ROCKET_URL=https://chat.osaid.io
+
+The canonical URLs and sitemap use `PUBLIC_SITE_URL`. The account controls
+link to `PUBLIC_AUTH_URL` and preserve the current path, query and fragment.
+The Mattermost navigation link uses `PUBLIC_CHAT_URL`.
+
+Run the new release on its own loopback port with `OSAI_WWW_URL=https://osaid.io`,
+`OSAI_FORUM_URL=https://forum.osaid.io`, `OSAI_CHAT_URL=https://mm.osaid.io`,
+`OSAI_CHAT_BACKEND_URL=https://mm.osaid.io` and
+`OSAI_ROCKET_URL=https://chat.osaid.io`. Provision its own trusted Mattermost
+OAuth application with the exact callback `https://osaid.io/auth/osai/callback`
+whose credential derives a separate session encryption key. The legacy release retains its own
+build, runtime configuration, callback and session key.

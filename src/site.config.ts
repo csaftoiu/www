@@ -7,7 +7,7 @@ import forum from './data/forum.json';
  */
 export const site = {
   name: 'OSAI Defense',
-  url: 'https://osai-defense.zapto.org',
+  url: import.meta.env.SITE.replace(/\/+$/, ''),
   tagline: 'AI is too important to be controlled by too few.',
   description:
     'OSAI Defense defends open-weight AI, open-source software, fair competition and every American’s ability to build with and benefit from artificial intelligence.',
@@ -44,6 +44,7 @@ export const site = {
    * menus and the "From the community" panels show its latest discussions.
    */
   chatUrl: (import.meta.env.PUBLIC_CHAT_URL as string | undefined) || 'https://osai-defense-chat.zapto.org',
+  authUrl: (import.meta.env.PUBLIC_AUTH_URL as string | undefined)?.replace(/\/+$/, ''),
   rocketUrl: (import.meta.env.PUBLIC_ROCKET_URL as string | undefined) || undefined,
   forumUrl: (import.meta.env.PUBLIC_FORUM_URL as string | undefined)?.replace(/\/+$/, '') || undefined,
 
