@@ -35,6 +35,9 @@ const CHIP: Record<NonNullable<Chip['tone']>, Record<string, string>> = {
   plain: { background: 'transparent', color: '#ffffff', border: '2px solid rgba(255,255,255,0.45)' },
 };
 
+const explicitSite = import.meta.env.PUBLIC_SITE_URL;
+const previewHostname = explicitSite ? new URL(explicitSite).host : 'osaidefense.org';
+
 const titleSize = (t: string) => (t.length > 90 ? 50 : t.length > 64 ? 58 : t.length > 40 ? 66 : 76);
 
 /** 1200×630 share card in the site's visual language. */
@@ -100,7 +103,7 @@ export async function renderCard({ kicker, title, footer, chips = [] }: Card) {
       ]),
       h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 24, fontWeight: 600, color: '#c4cfe3' }, [
         h('div', {}, footer ?? 'AI is too important to be controlled by too few.'),
-        h('div', { color: '#ffffff', fontWeight: 700 }, 'osaidefense.org'),
+        h('div', { color: '#ffffff', fontWeight: 700 }, previewHostname),
       ]),
     ],
   );

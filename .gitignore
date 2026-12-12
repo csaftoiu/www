@@ -8,3 +8,7 @@ dist/
 public/data/
 public/admin/sveltia-cms.js
 public/admin/chunks/
+
+# Local Workers state and synthetic/development secrets
+.wrangler/
+.dev.vars*

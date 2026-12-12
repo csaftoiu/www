@@ -95,3 +95,23 @@ Run the new release on its own loopback port with `OSAI_WWW_URL=https://osaid.io
 OAuth application with the exact callback `https://osaid.io/auth/osai/callback`
 whose credential derives a separate session encryption key. The legacy release retains its own
 build, runtime configuration, callback and session key.
+
+### Direct Cloudflare Workers release
+
+Run `sh scripts/build-worker.sh` in a clean release checkout. The build emits
+the osaid.io canonical URLs, sitemap, share images and llms.txt. The Worker
+serves `dist/` through Static Assets and handles only the existing
+`/auth/osai/*` server routes. The signed-in profile refresh goes directly to
+the Mattermost provider at mm.osaid.io. It needs no separate website server.
+
+The Worker config declares osaid.io as its Custom Domain. Before release,
+ensure the hostname is in the correct Cloudflare zone and use the trusted
+client registered for `https://osaid.io/auth/osai/callback`. Set
+`OSAI_SSO_CLIENT_ID`, `OSAI_SSO_CLIENT_SECRET` and `OSAI_ADMIN_MM_ID` through
+the Worker secret bindings. Keep the existing Zapto release and its OAuth
+configuration separate. Optional forms still need their own service and
+Turnstile configured for this hostname.
+
+For a local-only run, use `wrangler dev --local --infer-origin-from-routes false`
+with a private fixture env file outside the checkout. The local flags do not
+publish the Worker or activate its Custom Domain.
