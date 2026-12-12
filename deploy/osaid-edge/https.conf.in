@@ -1,0 +1,123 @@
+map $http_upgrade $osaid_edge_connection {
+    default upgrade;
+    '' close;
+}
+
+map $request_method $osaid_edge_safe_method {
+    default 0;
+    GET 1;
+    HEAD 1;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name osaid.io;
+    include /etc/nginx/osaid-edge/tls.inc;
+    include /etc/nginx/osaid-edge/local-proxy.inc;
+    client_max_body_size 20m;
+
+    location / { proxy_pass http://127.0.0.1:@WWW_PORT@; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name forum.osaid.io;
+    include /etc/nginx/osaid-edge/tls.inc;
+    client_max_body_size 20m;
+
+    location / {
+        resolver 185.12.64.1 185.12.64.2 ipv6=off;
+        resolver_timeout 5s;
+        set $osaid_edge_worker @FORUM_WORKER_HOST@;
+        proxy_pass https://$osaid_edge_worker$request_uri;
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+        proxy_ssl_name $osaid_edge_worker;
+        proxy_ssl_verify on;
+        proxy_ssl_verify_depth 3;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+        proxy_set_header Host $osaid_edge_worker;
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Forwarded-For "";
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Proto "";
+        proxy_set_header X-Forwarded-Port "";
+        proxy_set_header X-Real-IP "";
+        proxy_set_header X-Osai-Forum-Client-IP $remote_addr;
+        include /etc/nginx/osaid-edge/forum-proxy-token.inc;
+        proxy_set_header Connection "";
+        proxy_hide_header X-Osai-Forum-Proxy-Token;
+        proxy_hide_header X-Osai-Forum-Client-IP;
+        proxy_redirect off;
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_read_timeout 120s;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name auth.osaid.io;
+    include /etc/nginx/osaid-edge/tls.inc;
+    absolute_redirect off;
+    add_header Cache-Control no-store always;
+
+    if ($osaid_edge_safe_method = 0) { return 405; }
+    location = / { return 302 /sso/account$is_args$args; }
+    location ~ ^/sso/(signin|signup|signout|account)$ {
+        return 302 https://mm.osaid.io/sso/v2/$1$is_args$args;
+    }
+    location / { return 404; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name mm.osaid.io;
+    include /etc/nginx/osaid-edge/tls.inc;
+    include /etc/nginx/osaid-edge/local-proxy.inc;
+    client_max_body_size 50m;
+
+    sub_filter '</head>' '<link rel="stylesheet" href="/sso/theme.css"></head>';
+    sub_filter_once on;
+
+    location = / {
+        absolute_redirect off;
+        if ($cookie_osai_signout = "1") { return 302 /sso/signout; }
+        if ($cookie_MMAUTHTOKEN = "") { return 302 /public/; }
+        proxy_pass http://127.0.0.1:8872;
+    }
+    location ^~ /sso/ {
+        proxy_pass http://127.0.0.1:8872/plugins/org.osaidefense.sso/;
+    }
+    location = /public {
+        proxy_pass http://127.0.0.1:8872/plugins/org.osaidefense.public-reader/;
+    }
+    location ^~ /public/ {
+        proxy_pass http://127.0.0.1:8872/plugins/org.osaidefense.public-reader/;
+    }
+    location / { proxy_pass http://127.0.0.1:8872; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name chat.osaid.io;
+    include /etc/nginx/osaid-edge/tls.inc;
+    include /etc/nginx/osaid-edge/local-proxy.inc;
+    client_max_body_size 50m;
+
+    location ~ ^/(?:auth/osai/(?:authorize|token|identity|login|logout|signout)|_?oauth/osai)$ {
+        proxy_pass http://127.0.0.1:@ROCKET_AUTH_PORT@;
+    }
+    location ^~ /osai-theme/ {
+        alias /home/ds/osai-rocket-main/osai/theme/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+    location = /public { proxy_pass http://127.0.0.1:@ROCKET_PUBLIC_PORT@; }
+    location ^~ /public/ { proxy_pass http://127.0.0.1:@ROCKET_PUBLIC_PORT@; }
+    location / { proxy_pass http://127.0.0.1:@ROCKET_PORT@; }
+}

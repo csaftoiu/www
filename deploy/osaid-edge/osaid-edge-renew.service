@@ -1,0 +1,6 @@
+[Unit]
+Description=Renew the OSAID edge certificate
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/certbot renew --cert-name osaid.io --quiet --deploy-hook "/usr/bin/nginx -t && /usr/bin/systemctl reload nginx"
