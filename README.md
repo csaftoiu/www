@@ -101,11 +101,12 @@ Mattermost session endpoint with credentials and requires the provider to allow
 `https://osaid.io`. The provider's shared sign-in cookie gives the navbar its
 initial state before that endpoint confirms the session.
 
-Coordinate the Website, ForumMagnum, and Rocket.Chat releases under the
-Mattermost sign-in pause. Verify the shared provider without the redirect tour
-and its credentialed session endpoint before activating this Website version.
-Check the signed-out pages and cross-site navigation on all four sites before
-resuming shared sign-in.
+Coordinate the Website, ForumMagnum, and Mattermost transition. Rocket.Chat
+stays guest-only for this release. Before cutover, privately verify the shared
+provider, its credentialed session endpoint, and all four sites. During the
+Mattermost pause, check guest access on the Website and ForumMagnum and verify
+the unchanged Rocket.Chat reader. After resuming Mattermost, check Mattermost,
+navigation on all four sites, and shared session status.
 
 Old `/auth/osai/login` and `/auth/osai/logout` URLs redirect to the shared
 provider via the Worker. The old callback returns 410. The old session URL
