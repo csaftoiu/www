@@ -3,6 +3,7 @@ import { site } from '../site.config';
 
 const chat = site.chatUrl;
 const authOrigin = site.authUrl || chat;
+const direct = import.meta.env.PUBLIC_DIRECT_MM_AUTH === '1';
 ---
 <div class="community-bar">
   <div class="container community-bar__inner">
@@ -12,14 +13,14 @@ const authOrigin = site.authUrl || chat;
       <a href={chat}>{site.rocketUrl ? 'Mattermost' : 'Chat'}</a>
       {site.rocketUrl && <a href={site.rocketUrl}>Rocket.Chat</a>}
     </nav>
-    <div data-osai-auth data-auth-origin={authOrigin}>
+    <div data-osai-auth data-auth-origin={authOrigin} data-direct-mm={direct ? '1' : undefined}>
       <span data-osai-guest>
-        <a data-osai-signin href={authOrigin + '/sso/signin'}>Sign in</a>
-        <a data-osai-signup href={authOrigin + '/sso/signup'}>Create account</a>
+        <a data-osai-signin href={direct ? '/auth/osai/login' : authOrigin + '/sso/signin'}>Sign in</a>
+        <a data-osai-signup href={(direct ? chat : authOrigin) + '/sso/signup'}>Create account</a>
       </span>
       <span data-osai-member hidden>
-        <a data-osai-account href={authOrigin + '/sso/account'}><span data-osai-name></span></a>
-        <a data-osai-signout href={authOrigin + '/sso/signout'}>Sign out</a>
+        <a data-osai-account href={(direct ? chat : authOrigin) + '/sso/account'}><span data-osai-name></span></a>
+        <a data-osai-signout href={direct ? '/auth/osai/logout' : authOrigin + '/sso/signout'}>{direct ? 'Sign out of this website' : 'Sign out'}</a>
       </span>
     </div>
   </div>
@@ -32,6 +33,15 @@ const authOrigin = site.authUrl || chat;
   const displayName = auth.querySelector<HTMLElement>('[data-osai-name]')!;
 
   function updateLinks() {
+    if (auth.dataset.directMm === '1') {
+      for (const [action, endpoint] of [['signin', 'login'], ['signout', 'logout']]) {
+        const link = auth.querySelector<HTMLAnchorElement>('[data-osai-' + action + ']')!;
+        const url = new URL('/auth/osai/' + endpoint, location.origin);
+        url.searchParams.set('return', location.href);
+        link.href = url.href;
+      }
+      return;
+    }
     for (const [action, endpoint] of [['signin', 'signin'], ['signup', 'signup'], ['signout', 'signout']]) {
       const link = auth.querySelector<HTMLAnchorElement>('[data-osai-' + action + ']')!;
       const url = new URL('/sso/' + endpoint, auth.dataset.authOrigin);
