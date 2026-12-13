@@ -50,6 +50,12 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    {site.authUrl && (
+      <>
+        <link rel="preconnect" href={site.authUrl} />
+        <link rel="preconnect" href={site.chatUrl} crossorigin />
+      </>
+    )}
     <meta name="theme-color" content="#0a1730" />
 
     <meta property="og:site_name" content={site.name} />
@@ -98,19 +104,6 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     <Footer />
 
     <script>
-      // Reveal-on-scroll, and lightweight click tracking for [data-track] elements.
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-visible');
-              io.unobserve(e.target);
-            }
-          }),
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
         if (!el) return;

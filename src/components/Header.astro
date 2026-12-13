@@ -143,6 +143,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     toggle.setAttribute('aria-expanded', String(open));
     if (mobile) mobile.hidden = !open;
     document.documentElement.classList.toggle('nav-open', open);
+    if (open) updateHeaderInset();
   };
   toggle?.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
   // Escape closes the mobile menu and puts focus back on its button.
@@ -157,9 +158,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     if ((e.target as HTMLElement).closest('a')) setMobile(false);
   });
 
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  function updateHeaderInset() {
+    if (header) header.style.setProperty('--header-inset', Math.max(0, header.getBoundingClientRect().top) + 'px');
+  }
+
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (toggle?.getAttribute('aria-expanded') === 'true') updateHeaderInset();
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 </script>
 
 <style>
@@ -306,7 +315,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .mobile-nav {
     border-top: 1px solid var(--rule);
     background: var(--ivory);
-    max-height: calc(100dvh - 72px);
     overflow-y: auto;
     padding-block: 1rem 2rem;
   }
@@ -340,6 +348,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
 
   @media (max-width: 1080px) {
+    .site-header {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      max-height: calc(100dvh - var(--header-inset, 0px));
+    }
     .site-nav,
     .site-header__cta {
       display: none;

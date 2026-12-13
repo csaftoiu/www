@@ -1,15 +1,25 @@
-import { createAuth } from './auth.mjs';
+const authRoutes = new Map([
+  ['/auth/osai/login', '/sso/signin'],
+  ['/auth/osai/logout', '/sso/signout'],
+]);
 
-let auth;
 export default {
-  async fetch(request, env) {
-    if (!new URL(request.url).pathname.startsWith('/auth/osai/')) return env.ASSETS.fetch(request);
-    try {
-      if (!env.OSAI_ADMIN_MM_ID) throw new Error("Website admin binding is required");
-      auth ??= createAuth(env);
-      return await auth(request);
-    } catch {
-      return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  fetch(request, env) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith('/auth/osai/')) return env.ASSETS.fetch(request);
+
+    const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+    const path = authRoutes.get(url.pathname);
+    if (!path) {
+      const retired = url.pathname === '/auth/osai/session' || url.pathname === '/auth/osai/callback';
+      return new Response(null, { status: retired ? 410 : 404, headers });
     }
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
+    }
+
+    const destination = new URL(path, env.OSAI_AUTH_URL);
+    destination.searchParams.set('return', url.searchParams.get('return') || url.origin + '/');
+    return new Response(null, { status: 302, headers: { ...headers, Location: destination.href } });
   },
 };

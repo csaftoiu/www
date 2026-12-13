@@ -13,9 +13,6 @@
     "run_worker_first": ["/auth/osai/*"]
   },
   "vars": {
-    "OSAI_WWW_URL": "https://osaid.io",
-    "OSAI_FORUM_URL": "https://forum.osaid.io",
-    "OSAI_CHAT_URL": "https://mm.osaid.io",
-    "OSAI_ROCKET_URL": "https://chat.osaid.io"
+    "OSAI_AUTH_URL": "https://auth.osaid.io"
   }
 }

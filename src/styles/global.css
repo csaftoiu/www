@@ -603,19 +603,6 @@ tr:last-child td {
   border-bottom: 0;
 }
 
-/* ---------- Motion ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media print {
   .site-header,
   .site-footer,

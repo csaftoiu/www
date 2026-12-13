@@ -88,21 +88,20 @@ The canonical URLs and sitemap use `PUBLIC_SITE_URL`. The account controls
 link to `PUBLIC_AUTH_URL` and preserve the current path, query and fragment.
 The Mattermost navigation link uses `PUBLIC_CHAT_URL`.
 
-Run the new release on its own loopback port with `OSAI_WWW_URL=https://osaid.io`,
-`OSAI_FORUM_URL=https://forum.osaid.io`, `OSAI_CHAT_URL=https://mm.osaid.io`,
-`OSAI_CHAT_BACKEND_URL=https://mm.osaid.io` and
-`OSAI_ROCKET_URL=https://chat.osaid.io`. Provision its own trusted Mattermost
-OAuth application with the exact callback `https://osaid.io/auth/osai/callback`
-whose credential derives a separate session encryption key. The legacy release retains its own
-build, runtime configuration, callback and session key.
-
 ### Direct Cloudflare Workers release
 
 Run `sh scripts/build-worker.sh` in a clean release checkout. The build emits
 the osaid.io canonical URLs, sitemap, share images and llms.txt. The Worker
-serves `dist/` through Static Assets and handles only the existing
-`/auth/osai/*` server routes. The signed-in profile refresh goes directly to
-the Mattermost provider at mm.osaid.io. It needs no separate website server.
+serves `dist/` through Static Assets. Account state comes from the shared
+Mattermost session endpoint with credentials and requires the provider to allow
+`https://osaid.io`. The provider's shared sign-in cookie gives the navbar its
+initial state before that endpoint confirms the session.
+
+Release the shared provider without the redirect tour before activating this
+Website version. Old `/auth/osai/login` and `/auth/osai/logout` URLs redirect
+to the shared provider via the Worker. Old callback and session URLs return
+410. The Worker needs only the public `OSAI_AUTH_URL` variable. The legacy Node
+server uses its own OAuth client and settings.
 
 The Worker config maps the `osaid.io/*` Route to this Worker. Before release,
 verify that the apex DNS record is proxied in the `osaid.io` Cloudflare zone.
@@ -111,11 +110,8 @@ ID at cutover. To roll back, remove that exact Route and verify that the
 previous origin answers at `https://osaid.io`. Keep the Route out of subsequent
 deployments while the rollback is in effect.
 
-Use the trusted client registered for `https://osaid.io/auth/osai/callback`. Set
-`OSAI_SSO_CLIENT_ID`, `OSAI_SSO_CLIENT_SECRET` and `OSAI_ADMIN_MM_ID` through
-the Worker secret bindings. Keep the existing Zapto release and its OAuth
-configuration separate. Optional forms still need their own service and
-Turnstile configured for this hostname.
+Optional forms still need their own service and Turnstile configured for this
+hostname.
 
 For a local-only run, use `wrangler dev --local --infer-origin-from-routes false`
 with a private fixture env file outside the checkout. The local flags do not

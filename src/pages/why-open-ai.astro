@@ -56,7 +56,7 @@ import { fourPillars } from '../data/principles';
       <div class="deep">
         {
           fourPillars.map((p, i) => (
-            <article class="deep__item reveal" id={p.key}>
+            <article class="deep__item" id={p.key}>
               <div class="deep__n">{String(i + 1).padStart(2, '0')}</div>
               <div class="deep__icon">
                 <Icon name={p.icon} size={28} />
