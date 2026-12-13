@@ -89,9 +89,20 @@ const authLink = (path: string) => {
   addEventListener('pageshow', (event) => {
     if (event.persisted) void updateSession();
   });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) void updateSession();
-  });
+  let refreshTimer: number | undefined;
+  function refreshWhenVisible() {
+    if (document.hidden) return;
+    if (!shared) {
+      void updateSession();
+      return;
+    }
+    // Returning to a tab can dispatch both focus and visibilitychange.
+    window.clearTimeout(refreshTimer);
+    refreshTimer = window.setTimeout(updateSession, 0);
+  }
+
+  document.addEventListener('visibilitychange', refreshWhenVisible);
+  if (shared) addEventListener('focus', refreshWhenVisible);
   if (shared && 'cookieStore' in window) {
     window.cookieStore.addEventListener('change', (event) => {
       if (event.deleted.some((cookie) => cookie.name === 'osai_s')) {
