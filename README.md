@@ -25,7 +25,11 @@ Generated data is written to `public/data/` and is not committed.
 
 ## Community accounts
 
-Public pages are available without signing in. Chat manages account creation, sign-in, and profile changes. The website stores a host-only session tied to the immutable Chat user ID. Signed-in page loads refresh the name from Chat.
+Public pages are available without signing in. Mattermost manages account
+creation, sign-in, and profile changes. On osaid.io, the navbar uses the shared
+sign-in cookie for its initial display and confirms the session directly with
+Mattermost. The legacy Node server alone uses a host-only website session tied
+to the Mattermost user ID and refreshes the display name from Mattermost.
 
 Website content changes go through Git. The original OSAIDefense.org publishing service belongs to the upstream website.
 
@@ -97,20 +101,25 @@ Mattermost session endpoint with credentials and requires the provider to allow
 `https://osaid.io`. The provider's shared sign-in cookie gives the navbar its
 initial state before that endpoint confirms the session.
 
-Release the shared provider without the redirect tour before activating this
-Website version. Old `/auth/osai/login` and `/auth/osai/logout` URLs redirect
-to the shared provider via the Worker. The old callback returns 410. The old
-session URL always returns a signed-out response and expires the obsolete
-website cookie so open pages clear their old account controls on refresh.
-The Worker needs only the public `OSAI_AUTH_URL` variable. The legacy Node
-server uses its own OAuth client and settings.
+Coordinate the Website, ForumMagnum, and Rocket.Chat releases under the
+Mattermost sign-in pause. Verify the shared provider without the redirect tour
+and its credentialed session endpoint before activating this Website version.
+Check the signed-out pages and cross-site navigation on all four sites before
+resuming shared sign-in.
 
-The Worker config maps the `osaid.io/*` Route to this Worker. Before release,
-verify that the apex DNS record is proxied in the `osaid.io` Cloudflare zone.
-The Route keeps the existing DNS record and origin in place. Record the Route
-ID at cutover. To roll back, remove that exact Route and verify that the
-previous origin answers at `https://osaid.io`. Keep the Route out of subsequent
-deployments while the rollback is in effect.
+Old `/auth/osai/login` and `/auth/osai/logout` URLs redirect to the shared
+provider via the Worker. The old callback returns 410. The old session URL
+always returns a signed-out response and expires the obsolete website cookie
+so open pages clear their old account controls on refresh. The Worker needs
+the public `OSAI_AUTH_URL` variable. The legacy Node server uses its own OAuth
+client and settings.
+
+Keep the existing `osaid.io/*` Route attached to this Worker. Verify that
+the apex DNS record is proxied and record the Route ID before rollout.
+Roll back by reallocating traffic to a Worker version compatible with the
+active Mattermost provider and verify the site on the existing Route. If the
+rollback also requires a provider change, pause sign-in and coordinate the
+compatible versions before resuming it.
 
 Optional forms still need their own service and Turnstile configured for this
 hostname.
