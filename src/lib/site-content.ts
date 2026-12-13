@@ -29,7 +29,7 @@ const section = heading.extend({ lede: text });
 
 export const home = z
   .object({
-    hero: z.object({ eyebrow: text, headline: text, headlineAccent: text, lede: text }),
+    hero: z.object({ eyebrow: text, headline: text, headlineAccent: optional, lede: text }),
     thirtySeconds: z.array(z.object({ lead: text, text })).length(3),
     /** Free-form key messages under the hero. Hidden while the list is empty. */
     messages: z.object({
