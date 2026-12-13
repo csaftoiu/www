@@ -104,9 +104,14 @@ serves `dist/` through Static Assets and handles only the existing
 `/auth/osai/*` server routes. The signed-in profile refresh goes directly to
 the Mattermost provider at mm.osaid.io. It needs no separate website server.
 
-The Worker config declares osaid.io as its Custom Domain. Before release,
-ensure the hostname is in the correct Cloudflare zone and use the trusted
-client registered for `https://osaid.io/auth/osai/callback`. Set
+The Worker config maps the `osaid.io/*` Route to this Worker. Before release,
+verify that the apex DNS record is proxied in the `osaid.io` Cloudflare zone.
+The Route keeps the existing DNS record and origin in place. Record the Route
+ID at cutover. To roll back, remove that exact Route and verify that the
+previous origin answers at `https://osaid.io`. Keep the Route out of subsequent
+deployments while the rollback is in effect.
+
+Use the trusted client registered for `https://osaid.io/auth/osai/callback`. Set
 `OSAI_SSO_CLIENT_ID`, `OSAI_SSO_CLIENT_SECRET` and `OSAI_ADMIN_MM_ID` through
 the Worker secret bindings. Keep the existing Zapto release and its OAuth
 configuration separate. Optional forms still need their own service and
@@ -114,4 +119,4 @@ Turnstile configured for this hostname.
 
 For a local-only run, use `wrangler dev --local --infer-origin-from-routes false`
 with a private fixture env file outside the checkout. The local flags do not
-publish the Worker or activate its Custom Domain.
+publish the Worker or activate its Route.
