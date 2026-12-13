@@ -10,18 +10,20 @@
  *   the forum, and every card links through to it.
  *
  * Writes src/data/forum.json, which pages read at build time.
- * Never fails the build: if the forum can't be reached, the last good file
- * is kept and the panels show only the "join the discussion" link.
+ * Pass --strict for a release refresh. The existing snapshot is preserved
+ * unless both discussions and wiki data were fetched and checked.
  *
  * Env: PUBLIC_FORUM_URL (e.g. https://forum.osaidefense.org; unset = feature off),
  *      FORUM_VIEW (magic = most active, new, top; default magic),
  *      FORUM_LIMIT (default 10).
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { noEmDash } from '../lib/text.mjs';
 
 const OUT = join(process.cwd(), 'src', 'data', 'forum.json');
+const STRICT = process.argv.includes('--strict');
 const RAW = (process.env.PUBLIC_FORUM_URL || '').trim().replace(/\/+$/, '');
 const VIEW = ['magic', 'new', 'top'].includes(process.env.FORUM_VIEW) ? process.env.FORUM_VIEW : 'magic';
 const LIMIT = Math.min(Math.max(Number(process.env.FORUM_LIMIT) || 10, 1), 20);
@@ -43,7 +45,22 @@ const tagQueries = (view, limit, fields) => [
   `{ tags(input: { terms: { view: "${view}", limit: ${limit} } }) { results { ${fields} } } }`,
 ];
 
-const write = (data) => writeFile(OUT, JSON.stringify(data, noEmDash, 2) + '\n');
+async function write(data) {
+  const snapshot = JSON.stringify(data, noEmDash, 2) + '\n';
+  const current = await readFile(OUT, 'utf8').catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (current !== snapshot) {
+    const temp = `${OUT}.${randomUUID()}.tmp`;
+    try {
+      await writeFile(temp, snapshot, { flag: 'wx' });
+      await rename(temp, OUT);
+    } finally {
+      await rm(temp, { force: true });
+    }
+  }
+  if (STRICT) console.log(`forum: SHA-256 ${createHash('sha256').update(snapshot).digest('hex')}`);
+}
 
 /** Cut plain text to about n characters at a word boundary. */
 function excerpt(text, n = 190) {
@@ -59,6 +76,7 @@ async function query(base, q, key) {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'user-agent': 'osaidefense-site-build' },
     body: JSON.stringify({ query: q }),
+    redirect: 'error',
     signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
@@ -92,9 +110,18 @@ const HELP_PAGES = new Set(['what-s-a-wikitag']);
  */
 async function wiki(origin) {
   const url = (slug) => `${origin}/tag/${encodeURIComponent(slug)}`;
-  const core = await firstOf(origin, tagQueries('coreTags', 12, TAG_FIELDS), 'tags').catch(() => []);
-  const newest = await firstOf(origin, tagQueries('allPagesByNewest', 12, TAG_FIELDS), 'tags').catch(() => []);
-  const all = await firstOf(origin, tagQueries('allPagesByNewest', 500, 'name slug'), 'tags').catch(() => []);
+  const tags = (view, limit, fields) => firstOf(origin, tagQueries(view, limit, fields), 'tags').catch((error) => {
+    if (STRICT) throw error;
+    return [];
+  });
+  const [core, newest, all] = await Promise.all([
+    tags('coreTags', 12, TAG_FIELDS),
+    tags('allPagesByNewest', 12, TAG_FIELDS),
+    tags('allPagesByNewest', 500, 'name slug'),
+  ]);
+  if (STRICT && [core, newest, all].some((rows) => rows.some((t) => !t?.slug || !t?.name))) {
+    throw new Error('incomplete wiki response');
+  }
   const featured = new Map();
   for (const t of [...core, ...newest]) {
     const text = excerpt(t?.description?.plaintextDescription, 140);
@@ -102,14 +129,14 @@ async function wiki(origin) {
       featured.set(t.slug, { name: String(t.name), url: url(t.slug), excerpt: text, posts: Number(t.postCount) || 0 });
     }
   }
-  return {
-    featured: [...featured.values()].slice(0, 6),
-    index: Object.fromEntries([...core, ...all].filter((t) => t?.slug && t.name).map((t) => [String(t.slug), String(t.name)])),
-  };
+  const index = Object.fromEntries([...core, ...all].filter((t) => t?.slug && t.name).map((t) => [String(t.slug), String(t.name)]));
+  if (STRICT && !Object.keys(index).length) throw new Error('empty wiki index');
+  return { featured: [...featured.values()].slice(0, 6), index };
 }
 
 async function main() {
   if (!RAW) {
+    if (STRICT) throw new Error('PUBLIC_FORUM_URL is required');
     await write({ enabled: false, items: [] });
     console.log('forum: PUBLIC_FORUM_URL not set, panels stay hidden');
     return;
@@ -117,9 +144,12 @@ async function main() {
   let base;
   try {
     base = new URL(RAW);
-    if (base.protocol !== 'https:') throw new Error('must be https');
+    if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash) {
+      throw new Error('must be an HTTPS URL without user info, query or fragment');
+    }
   } catch (e) {
-    console.warn(`forum: PUBLIC_FORUM_URL is not a valid https URL (${e.message}); leaving the feed as it was`);
+    if (STRICT) throw new Error('invalid PUBLIC_FORUM_URL');
+    console.warn('forum: invalid PUBLIC_FORUM_URL; leaving the feed as it was');
     return;
   }
   const origin = base.origin;
@@ -128,6 +158,7 @@ async function main() {
   try {
     results = await firstOf(origin, QUERIES, 'posts');
   } catch (e) {
+    if (STRICT) throw e;
     // Behind a login (not open to the public yet): say so, so the site shows "opening soon".
     if (e.status === 401 || e.status === 403) {
       await write({ enabled: true, gated: true, url: origin, items: [] });
@@ -143,6 +174,10 @@ async function main() {
     return;
   }
 
+  if (STRICT && (!results.length || results.some((p) => !p?._id || !p?.title?.trim()))) {
+    throw new Error('empty or incomplete discussions response');
+  }
+
   const items = results
     .filter((p) => p && p._id && p.title)
     .map((p) => {
@@ -150,7 +185,7 @@ async function main() {
       let url = `${origin}/posts/${encodeURIComponent(p._id)}/${encodeURIComponent(p.slug || '')}`;
       try {
         const u = new URL(p.pageUrl);
-        if (u.protocol === 'https:' && u.hostname === base.hostname) url = u.href;
+        if (u.origin === origin && !u.username && !u.password && !u.search && !u.hash) url = u.href;
       } catch {}
       return {
         id: String(p._id),
@@ -166,12 +201,13 @@ async function main() {
     });
 
   const pages = await wiki(origin);
-  await write({ enabled: true, url: origin, view: VIEW, generatedAt: new Date().toISOString(), items, wiki: pages });
+  await write({ enabled: true, url: origin, view: VIEW, items, wiki: pages });
   console.log(
     `forum: ${items.length} discussions (${VIEW}), ${pages.featured.length} featured wiki pages, ${Object.keys(pages.index).length} wiki pages indexed from ${origin}`,
   );
 }
 
 main().catch((e) => {
+  if (STRICT) process.exitCode = 1;
   console.warn(`forum: ${e.message}; keeping the last good feed`);
 });

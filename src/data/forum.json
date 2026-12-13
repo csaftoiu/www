@@ -1,1 +1,101 @@
-{ "enabled": false, "items": [] }
+{
+  "enabled": true,
+  "url": "https://forum.osaid.io",
+  "view": "magic",
+  "items": [
+    {
+      "id": "BCLArcwPgxyRNnEgv",
+      "title": "What exactly do you mean by open source LLMs?",
+      "url": "https://forum.osaid.io/posts/BCLArcwPgxyRNnEgv/what-exactly-do-you-mean-by-open-source-llms",
+      "author": "superphly",
+      "postedAt": "2026-12-11T22:26:56.000Z",
+      "comments": 5,
+      "score": 6,
+      "excerpt": "Open weights are not open source. Let's get that out of the way first, because most of the industry hopes you won't notice the difference. When a lab posts a model on Hugging Face and calls…",
+      "tags": []
+    },
+    {
+      "id": "vxGDon8ucrpAr5zFr",
+      "title": "Draft findings: SAFE AI §105 extends the audit no-conditioning rule to assignment",
+      "url": "https://forum.osaid.io/posts/vxGDon8ucrpAr5zFr/draft-findings-safe-ai-105-extends-the-audit-no-conditioning",
+      "author": "Jake",
+      "postedAt": "2026-12-12T09:47:01.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "TL;DR. Illinois SB 315 §10(d) and the FRONTIER Act §4(c) (H.R. 9925, as introduced) say nearly the same thing: a developer may pay its auditor but may not tie payment to the audit's…",
+      "tags": []
+    },
+    {
+      "id": "Sovjon2wdkBeXnodh",
+      "title": "Draft findings: Two 13-word passages shared by SAFE AI §§205 and 401 and ARI's August blueprint",
+      "url": "https://forum.osaid.io/posts/Sovjon2wdkBeXnodh/draft-findings-two-13-word-passages-shared-by-safe-ai-205",
+      "author": "Jake",
+      "postedAt": "2026-12-12T09:47:01.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "TL;DR. The SAFE AI Act discussion draft repeats two 13-word passages that appear in a blueprint posted in August 2026 by Americans for Responsible Innovation (ARI). One defines framework…",
+      "tags": []
+    },
+    {
+      "id": "psvyAGffAwfEJQ4bS",
+      "title": "Should the law treat \"open weights\" and \"open source\" as the same thing?",
+      "url": "https://forum.osaid.io/posts/psvyAGffAwfEJQ4bS/should-the-law-treat-open-weights-and-open-source-as-the",
+      "author": "JohnnyWest",
+      "postedAt": "2026-12-12T09:46:58.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "People use these terms interchangeably, but they mean different things. \"Open weights\" means anyone can download the trained model. The Open Source Initiative's definition of open source AI…",
+      "tags": []
+    },
+    {
+      "id": "gZWh3ANY49yQraF83",
+      "title": "Draft findings: Who picks the evaluator? Aspen report, FAS, Secure AI Project and SAFE AI §105 compared",
+      "url": "https://forum.osaid.io/posts/gZWh3ANY49yQraF83/draft-findings-who-picks-the-evaluator-aspen-report-fas",
+      "author": "Jake",
+      "postedAt": "2026-12-12T09:47:01.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "TL;DR. Four public texts take four different approaches to who picks the evaluator of a frontier AI developer. In a 2026 Aspen congressional report, a scholar describes voluntary…",
+      "tags": []
+    },
+    {
+      "id": "dqh27eYqBw7REdYfS",
+      "title": "Welcome to the OSAI Defense forum",
+      "url": "https://forum.osaid.io/posts/dqh27eYqBw7REdYfS/welcome-to-the-osai-defense-forum",
+      "author": "JohnnyWest",
+      "postedAt": "2026-12-12T09:46:58.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "Welcome to the OSAI Defense forum. This is a place to work through AI policy together, whether you build models, run a small business, do research or just want a say in how this goes…",
+      "tags": []
+    },
+    {
+      "id": "Df7waCnbPZGLmFhCA",
+      "title": "TRACE Act and who to target",
+      "url": "https://forum.osaid.io/posts/Df7waCnbPZGLmFhCA/trace-act-and-who-to-target",
+      "author": "rob",
+      "postedAt": "2026-12-12T09:46:58.000Z",
+      "comments": 1,
+      "score": 1,
+      "excerpt": "Gottheimer + Moolenaar introduced TRACE on the 9th. KYC on huggingface/github for \"covered\" models, and Commerce gets to decide what's covered. They pitched it as a china containment…",
+      "tags": []
+    },
+    {
+      "id": "6NLNttcBTCHEJyEKG",
+      "title": "Draft findings: TRACE uploader ID has a 2024 parallel in AWO's \"Know your model uploader\"",
+      "url": "https://forum.osaid.io/posts/6NLNttcBTCHEJyEKG/draft-findings-trace-uploader-id-has-a-2024-parallel-in-awo",
+      "author": "Jake",
+      "postedAt": "2026-12-12T09:47:01.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "TL;DR. The TRACE Act text requires a government ID from individual uploaders of covered AI models (§2(a)(2)). An October 2024 report by AWO, commissioned by the Digital Infrastructure…",
+      "tags": []
+    }
+  ],
+  "wiki": {
+    "featured": [],
+    "index": {
+      "what-s-a-wikitag": "What's a Wikitag?"
+    }
+  }
+}
