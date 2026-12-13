@@ -24,6 +24,10 @@ export default defineConfig({
 			TURNSTILE_SECRET: bindings.secret(),
 			// Shared with the forum's server so only it can add forum members who asked for updates.
 			FORUM_KEY: bindings.secret(),
+			// Tells the team when someone writes in. It can only send from this one address.
+			EMAIL: bindings.sendEmail({ allowedSenderAddresses: ["forms@osaidefense.org"] }),
+			// Where those alerts go. Kept out of the repo because it's someone's own inbox.
+			ALERT_TO: bindings.secret(),
 		},
 	},
 });

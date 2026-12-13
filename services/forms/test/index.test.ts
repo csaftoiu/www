@@ -1,5 +1,5 @@
 import { exports, env } from "cloudflare:workers";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 const SITE = "https://osaidefense.org";
 let n = 0;
@@ -108,6 +108,26 @@ describe("forms service", () => {
 			expect((await forum(null)).status).toBe(400);
 			expect(await rows("SELECT email FROM supporters WHERE email = ?", "no@example.org")).toHaveLength(0);
 		});
+	});
+
+	it("emails the team about messages, but not about sign-ups", async () => {
+		const send = vi.spyOn(env.EMAIL, "send").mockResolvedValue({ messageId: "test" });
+		await submit("signup", { email: "quiet@example.org", consent: "yes" });
+		expect(send).not.toHaveBeenCalled();
+		const res = await submit("contact", { name: "Lee", email: "lee2@example.org", topic: "Press\nand media", message: "Interview request." });
+		expect(res.status).toBe(200);
+		await vi.waitFor(() => expect(send).toHaveBeenCalledOnce());
+		expect(send.mock.calls[0][0]).toMatchObject({ to: "team@example.org", replyTo: "lee2@example.org", subject: "New contact message: Press and media" });
+		expect((send.mock.calls[0][0] as { text: string }).text).toContain("Interview request.");
+		send.mockRestore();
+	});
+
+	it("still accepts a message when the alert fails", async () => {
+		const send = vi.spyOn(env.EMAIL, "send").mockRejectedValue(new Error("down"));
+		const res = await submit("contact", { name: "Lee", email: "lee3@example.org", topic: "Other", message: "Hello." });
+		expect(res.status).toBe(200);
+		expect(await rows("SELECT id FROM submissions WHERE email = ?", "lee3@example.org")).toHaveLength(1);
+		send.mockRestore();
 	});
 
 	it("refuses other websites", async () => {

@@ -41,7 +41,6 @@ const kinds = [
             <div class="lead__body">
               <div class="badges">
                 <span class="badge badge--blue">{lead.data.kind}</span>
-                {lead.data.review.status === 'draft' && <span class="badge badge--amber">Draft</span>}
               </div>
               <h2>{lead.data.title}</h2>
               <p class="lede">{lead.data.dek}</p>
@@ -59,7 +58,6 @@ const kinds = [
             <a class="item" href={`/research/${r.id}/`}>
               <div class="badges">
                 <span class="badge">{r.data.kind}</span>
-                {r.data.review.status === 'draft' && <span class="badge badge--amber">Draft</span>}
               </div>
               <h3>{r.data.title}</h3>
               <p>{r.data.dek}</p>

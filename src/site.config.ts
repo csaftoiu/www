@@ -109,8 +109,9 @@ export const nav: NavItem[] = [
             label: 'Community',
             href: site.forumUrl,
             children: [
-              { label: 'Forum & Wiki', href: site.forumUrl },
-              { label: site.rocketUrl ? 'Mattermost' : 'Chat', href: site.chatUrl },
+              { label: 'Forum', href: site.forumUrl, blurb: 'Debate AI policy with the community' },
+              { label: 'Wiki', href: `${site.forumUrl}/tags/all`, blurb: 'Reference pages anyone can improve' },
+              { label: site.rocketUrl ? 'Mattermost' : 'Chat', href: site.chatUrl, blurb: 'Chat with the OSAI Defense community' },
               ...(site.rocketUrl ? [{ label: 'Rocket.Chat', href: site.rocketUrl }] : []),
             ],
           },

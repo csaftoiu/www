@@ -71,4 +71,4 @@ None of the federal bills below is law. Each is labeled on the tracker as **Prop
 3. **Express protections** for open-source software and open-weight publication, and whether they use a definition real-world open models can meet.
 4. **Where duties fall**: on the party that controls how a system is used, or on everyone upstream.
 
-*This analysis is a draft pending editorial review. It summarizes official texts as introduced or enacted; amended versions may differ. Spot an error? [Request a correction](/contact/).*
+*This analysis summarizes official texts as introduced or enacted; amended versions may differ. Spot an error? [Request a correction](/contact/).*

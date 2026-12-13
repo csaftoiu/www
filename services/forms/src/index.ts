@@ -59,7 +59,7 @@ const THANKS: Record<Kind, string> = {
 };
 
 export default {
-	async fetch(request): Promise<Response> {
+	async fetch(request, _env, ctx): Promise<Response> {
 		const url = new URL(request.url);
 		const origin = request.headers.get("origin");
 		const cors = corsHeaders(origin);
@@ -140,9 +140,31 @@ export default {
 			console.error("store failed", kind, err);
 			return json({ message: "Something went wrong on our end. Please try again in a moment." }, 500, cors);
 		}
+		// The message is already saved, so a failed alert never reaches the visitor.
+		if (kind !== "signup") ctx.waitUntil(alertTeam(kind, email, f));
 		return json({ ok: true, message: THANKS[kind] }, 200, cors);
 	},
 } satisfies ExportedHandler;
+
+/** Email the team what someone sent. Replying goes straight to that person. */
+async function alertTeam(kind: Kind, email: string, fields: Record<string, string | string[]>) {
+	if (!env.ALERT_TO) return;
+	const about = String(fields.topic ?? fields.organization ?? fields.name ?? "").replace(/\s+/g, " ").slice(0, 100);
+	const lines = Object.entries(fields)
+		.filter(([key]) => key !== "consent")
+		.map(([key, value]) => `${LABEL[key] ?? key}: ${String(value)}`);
+	try {
+		await env.EMAIL.send({
+			to: env.ALERT_TO,
+			from: { email: "forms@osaidefense.org", name: "OSAI Defense website" },
+			replyTo: email,
+			subject: `New ${kind} message${about ? `: ${about}` : ""}`,
+			text: `${lines.join("\n\n")}\n\nReply to this email to answer them. Be careful with links from people you don't know.`,
+		});
+	} catch (err) {
+		console.error("alert failed", kind, err);
+	}
+}
 
 async function forumSignup(request: Request): Promise<Response> {
 	if (request.method !== "POST") return json({ message: "Use POST." }, 405, {});

@@ -1,0 +1,62 @@
+{
+  "jurisdiction": "federal",
+  "type": "bill",
+  "chamberOrigin": "House",
+  "number": "H.R. 11301",
+  "session": "119th Congress",
+  "title": "TRACE Act",
+  "officialTitle": "To require covered platforms to collect and maintain registration information from users who upload or download certain artificial intelligence models, agents, and tools, and for other purposes.",
+  "sponsors": [
+    {
+      "name": "Rep. Josh Gottheimer",
+      "party": "D",
+      "state": "NJ",
+      "role": "sponsor"
+    },
+    {
+      "name": "Rep. John R. Moolenaar",
+      "party": "R",
+      "state": "MI",
+      "role": "cosponsor"
+    }
+  ],
+  "cosponsorCount": null,
+  "introducedDate": "2026-12-09",
+  "committees": [
+    "House Energy and Commerce Committee"
+  ],
+  "status": "in-committee",
+  "statusDetail": "Introduced 2026-12-09 and referred to Energy and Commerce; no further actions recorded.",
+  "latestAction": {
+    "date": "2026-12-09",
+    "text": "Referred to the House Committee on Energy and Commerce."
+  },
+  "topics": [
+    "open-weights",
+    "open-source"
+  ],
+  "factualSummary": "Directs the Secretary of Commerce to require online services that host covered AI models for download to collect and keep registration information before a user may upload or download one. Downloaders would give a name, country, affiliation, verified email and phone number, and payment information if applicable. Individual uploaders would give a government ID; organizations would give formation documents, a tax ID if applicable and verified beneficial owners. Platforms could not sell the information or use it for advertising, and would delete it within two years after the account was last accessed. Fines run up to $50,000 per violation for platforms and up to $10,000 per violation for users who knowingly give false information.",
+  "openAIRelevance": "Directly about downloading model weights. A covered model is one developed or provided by a 'foreign entity of concern' (as defined in 42 U.S.C. 18741(a)), or derived from such a foundation model, including by fine-tuning, distilling, merging or quantizing, whoever does that work. A foundation model must also meet a parameter level set by Commerce, be designated by Commerce, or be declared by its uploader as trained, tuned or marketed for offensive cyber operations or chemical, biological, radiological or nuclear weapons. A rule of construction states that the section does not require registration for models that are not covered, or review or approval of a model before it is uploaded.",
+  "sources": [
+    {
+      "label": "Congress.gov bill page",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11301"
+    },
+    {
+      "label": "GovInfo BILLSTATUS XML (Congress.gov bill status data)",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11301.xml"
+    },
+    {
+      "label": "GovInfo bill text as introduced",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+    }
+  ],
+  "verifiedAt": "2026-12-12",
+  "notes": "Text reviewed is the introduced version. BILLSTATUS last updated 2026-12-12.",
+  "analysis": null,
+  "recommendedAction": {
+    "text": "Contact your representative about this bill. We have a phone script and an email you can use.",
+    "campaign": "stop-the-trace-act",
+    "review": { "status": "draft" }
+  }
+}

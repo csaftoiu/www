@@ -7,7 +7,7 @@ export default defineConfig({
 	plugins: [
 		cloudflareTest({
 			config: true,
-			miniflare: { bindings: { TEST_MIGRATIONS: migrations, FORUM_KEY: "test-forum-key" } },
+			miniflare: { bindings: { TEST_MIGRATIONS: migrations, FORUM_KEY: "test-forum-key", ALERT_TO: "team@example.org" } },
 		}),
 	],
 	test: { setupFiles: ["./test/apply-migrations.ts"] },

@@ -29,7 +29,6 @@ const url = new URL(`/campaigns/${c.id}/`, site.url).toString();
   >
     <div class="ch-meta">
       {d.urgency === 'urgent' && <span class="badge badge--red">Urgent</span>}
-      {d.review.status === 'draft' && <span class="badge badge--amber">Draft, pending editorial review</span>}
       <span class="ch-upd">Updated {formatDate(d.updated.toISOString())}</span>
     </div>
     {/* People come here to act: let them go straight to the call step. */}

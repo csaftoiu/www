@@ -15,7 +15,9 @@ import { home as t } from '../lib/site-content';
 
 const tracker = await getTrackerItems();
 const verified = latestVerified(tracker);
-const campaigns = (await getCollection('campaigns')).filter((c) => c.data.status === 'active' && isPublishable(c.data.review));
+const campaigns = (await getCollection('campaigns'))
+  .filter((c) => c.data.status === 'active' && isPublishable(c.data.review))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf());
 const hot = threads.slice(0, 3);
 const more = [
   { label: 'Who this affects', href: '/who-this-affects/' },

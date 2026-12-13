@@ -30,7 +30,6 @@ const campaigns = (await getCollection('campaigns'))
                     <span class={`badge ${c.data.status === 'active' ? 'badge--green' : ''}`}>{c.data.status}</span>
                     <span class="badge">{c.data.audience === 'federal' ? 'Congress' : c.data.audience === 'state' ? 'State legislature' : 'Federal & state'}</span>
                     {c.data.urgency === 'urgent' && <span class="badge badge--red">Urgent</span>}
-                    {c.data.review.status === 'draft' && <span class="badge badge--amber">Draft</span>}
                   </div>
                   <h2>{c.data.title}</h2>
                   <p>{c.data.short}</p>

@@ -10,6 +10,10 @@ A Cloudflare Worker at `https://forms.osaidefense.org` that receives the site's 
 
 The forum's server can add people who tick the updates box when they create an account, once they've confirmed their email: `POST /forum-signup` with `{ "email": "..." }` and `Authorization: Bearer <FORUM_KEY>`. They go on the same mailing list, marked with the source `forum`.
 
+## Alerts
+
+When someone sends a contact, story, coalition or partner form, the service emails it to the team address in `ALERT_TO`. Replying answers that person directly. Sign-ups don't send an alert. The message is saved first, so a failed alert never loses it.
+
 ## Commands
 
 Run these in this folder after `npm install`. They use your `cf` sign-in.

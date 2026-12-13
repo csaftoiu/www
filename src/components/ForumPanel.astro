@@ -146,6 +146,9 @@ const replies = (n: number) => (n === 1 ? '1 reply' : `${n} replies`);
                 Browse the wiki
               </a>
             </div>
+            {wikiFeatured.length === 0 && (
+              <p class="fp__wiki-soon">Coming soon. The first pages are still being written.</p>
+            )}
             {wikiFeatured.length > 0 && (
               <ul class="fp__wiki-list" role="list">
                 {wikiFeatured.slice(0, 6).map((w) => (
@@ -318,6 +321,10 @@ const replies = (n: number) => (n === 1 ? '1 reply' : `${n} replies`);
   }
   .fp__wiki-head h3 {
     margin: 0;
+  }
+  .fp__wiki-soon {
+    margin: 0;
+    color: var(--ink-2);
   }
   .fp__wiki-list {
     display: grid;

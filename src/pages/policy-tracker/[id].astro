@@ -28,9 +28,11 @@ const group = statusGroup(d.status);
 const juris = jurisdictionLabel(d.jurisdiction);
 const analysis = d.analysis && isPublishable(d.analysis.review) ? d.analysis : null;
 const action = d.recommendedAction && isPublishable(d.recommendedAction.review) ? d.recommendedAction : null;
-// The community's page for this bill, if one exists: ca-sb-53 for a state bill, s-2938 or hr-10152 for a federal one.
-const num = d.number.toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const community = wikiPage(d.jurisdiction === 'federal' ? num : `${d.jurisdiction.toLowerCase()}-${num}`, entry.id);
+// The community's page for this bill, if one exists: ca-sb-53 for a state bill, s-2938 or hr-10152 for a federal one,
+// or the bill's title, such as trace-act.
+const slugify = (s: string) => s.toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const num = slugify(d.number);
+const community = wikiPage(d.jurisdiction === 'federal' ? num : `${d.jurisdiction.toLowerCase()}-${num}`, entry.id, slugify(d.title));
 const isBill = d.type === 'bill';
 const stepIndex = STATUS_STEPS.indexOf(d.status);
 const reachedIdx =
@@ -108,14 +110,12 @@ const ld = {
               <>
                 <p>
                   <span class="claim claim--position">Position: {POSITION_LABEL[analysis.position]}</span>
-                  {analysis.review.status === 'draft' && <span class="badge badge--amber">Draft, pending review</span>}
                 </p>
                 <p>{analysis.summary}</p>
               </>
             ) : (
               <p class="muted">
-                Our analysis of this {isBill ? 'bill' : 'action'} is in preparation. OSAI Defense publishes positions only after editorial review of
-                the full text.
+                Our analysis of this {isBill ? 'bill' : 'action'} is in preparation.
               </p>
             )
           }
