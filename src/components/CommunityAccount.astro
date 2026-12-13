@@ -119,25 +119,34 @@ const authLink = (path: string) => {
   .community-bar {
     background: var(--ivory);
     border-top: 1px solid var(--rule);
-    font-size: 0.875rem;
+    font-size: 14px;
   }
 
   .community-bar__inner,
   nav {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 16px;
   }
 
   .community-bar__inner {
     justify-content: space-between;
   }
 
+  nav a:nth-child(1) { min-width: 64px; }
+  nav a:nth-child(2) { min-width: 107px; }
+  nav a:nth-child(3) { min-width: 93px; }
+  nav a:nth-child(4) { min-width: 96px; }
+
+  [data-osai-signin] { min-width: 55px; }
+  [data-osai-account] { min-width: 64px; }
+  [data-osai-signout] { min-width: 67px; }
+
   [data-osai-guest],
   [data-osai-member] {
     display: flex;
     justify-content: flex-end;
-    gap: 1rem;
+    gap: 16px;
   }
 
   [data-osai-member],
@@ -175,11 +184,24 @@ const authLink = (path: string) => {
     font-weight: 700;
   }
 
+  @media (min-width: 561px) and (max-width: 624px) {
+    .community-bar__inner,
+    nav,
+    [data-osai-guest],
+    [data-osai-member] {
+      column-gap: clamp(8px, 12.5vw - 62px, 16px);
+    }
+  }
+
   @media (max-width: 560px) {
+    .community-bar__inner {
+      column-gap: clamp(4px, 30vw - 92px, 16px);
+    }
+
     nav {
       display: grid;
-      grid-template-columns: repeat(2, max-content);
-      column-gap: 0.75rem;
+      grid-template-columns: minmax(93px, max-content) max-content;
+      column-gap: 12px;
       row-gap: 0;
     }
 
