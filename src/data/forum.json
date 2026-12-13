@@ -48,6 +48,39 @@
       "tags": []
     },
     {
+      "id": "meMHPPb5yG85LZ5Rx",
+      "title": "Forum FAQ",
+      "url": "https://forum.osaid.io/posts/meMHPPb5yG85LZ5Rx/forum-faq",
+      "author": "OSAI Defense",
+      "postedAt": "2026-12-13T11:24:21.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "Getting started Do I need to be an expert? No. If AI touches your work, you have something to add. Ask questions. A good question often helps more readers than an answer does. Where should…",
+      "tags": []
+    },
+    {
+      "id": "LvFdoJSymp9sRAj8A",
+      "title": "Open models, explained",
+      "url": "https://forum.osaid.io/posts/LvFdoJSymp9sRAj8A/open-models-explained",
+      "author": "OSAI Defense",
+      "postedAt": "2026-12-13T11:23:57.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "You don't need a computer-science degree to understand what's at stake. This post covers the basics in plain English. Each claim is labeled, so you know whether you're reading a fact, a…",
+      "tags": []
+    },
+    {
+      "id": "k9oTAB7xkM5NmPx4J",
+      "title": "Four reasons to keep AI open",
+      "url": "https://forum.osaid.io/posts/k9oTAB7xkM5NmPx4J/four-reasons-to-keep-ai-open",
+      "author": "OSAI Defense",
+      "postedAt": "2026-12-13T11:24:01.000Z",
+      "comments": 0,
+      "score": 1,
+      "excerpt": "AI is becoming basic infrastructure, like electricity or the internet. If a few companies control it, they set the prices and the rules. Open models keep the door open, because anyone can…",
+      "tags": []
+    },
+    {
       "id": "gZWh3ANY49yQraF83",
       "title": "Draft findings: Who picks the evaluator? Aspen report, FAS, Secure AI Project and SAFE AI §105 compared",
       "url": "https://forum.osaid.io/posts/gZWh3ANY49yQraF83/draft-findings-who-picks-the-evaluator-aspen-report-fas",
@@ -59,42 +92,86 @@
       "tags": []
     },
     {
-      "id": "dqh27eYqBw7REdYfS",
-      "title": "Welcome to the OSAI Defense forum",
-      "url": "https://forum.osaid.io/posts/dqh27eYqBw7REdYfS/welcome-to-the-osai-defense-forum",
-      "author": "JohnnyWest",
-      "postedAt": "2026-12-12T09:46:58.000Z",
+      "id": "GYXPEWLm3qDfE2BBG",
+      "title": "Eight principles for AI policy",
+      "url": "https://forum.osaid.io/posts/GYXPEWLm3qDfE2BBG/eight-principles-for-ai-policy",
+      "author": "OSAI Defense",
+      "postedAt": "2026-12-13T11:24:05.000Z",
       "comments": 0,
       "score": 1,
-      "excerpt": "Welcome to the OSAI Defense forum. This is a place to work through AI policy together, whether you build models, run a small business, do research or just want a say in how this goes…",
+      "excerpt": "These eight principles guide every position OSAI Defense takes on legislation and regulation. When a forum post quotes one, it's labeled Position. 1. Protect the right to develop and…",
       "tags": []
     },
     {
-      "id": "Df7waCnbPZGLmFhCA",
-      "title": "TRACE Act and who to target",
-      "url": "https://forum.osaid.io/posts/Df7waCnbPZGLmFhCA/trace-act-and-who-to-target",
-      "author": "rob",
-      "postedAt": "2026-12-12T09:46:58.000Z",
-      "comments": 1,
-      "score": 1,
-      "excerpt": "Gottheimer + Moolenaar introduced TRACE on the 9th. KYC on huggingface/github for \"covered\" models, and Commerce gets to decide what's covered. They pitched it as a china containment…",
-      "tags": []
-    },
-    {
-      "id": "6NLNttcBTCHEJyEKG",
-      "title": "Draft findings: TRACE uploader ID has a 2024 parallel in AWO's \"Know your model uploader\"",
-      "url": "https://forum.osaid.io/posts/6NLNttcBTCHEJyEKG/draft-findings-trace-uploader-id-has-a-2024-parallel-in-awo",
-      "author": "Jake",
-      "postedAt": "2026-12-12T09:47:01.000Z",
+      "id": "FoCwmT5yWmnqGMjfh",
+      "title": "About this forum",
+      "url": "https://forum.osaid.io/posts/FoCwmT5yWmnqGMjfh/about-this-forum",
+      "author": "OSAI Defense",
+      "postedAt": "2026-12-13T11:24:17.000Z",
       "comments": 0,
       "score": 1,
-      "excerpt": "TL;DR. The TRACE Act text requires a government ID from individual uploaders of covered AI models (§2(a)(2)). An October 2024 report by AWO, commissioned by the Digital Infrastructure…",
+      "excerpt": "The OSAI Defense forum is where people work through AI policy together: developers, researchers, small-business owners, students and anyone who wants a say in who controls AI. OSAI Defense…",
       "tags": []
     }
   ],
   "wiki": {
-    "featured": [],
+    "featured": [
+      {
+        "name": "FRONTIER Act (H.R. 9925)",
+        "url": "https://forum.osaid.io/tag/frontier-act",
+        "excerpt": "Federal bill for oversight of frontier AI under the Commerce Department, with tiered duties for large developers, verification by licensed…",
+        "posts": 0
+      },
+      {
+        "name": "Compute threshold",
+        "url": "https://forum.osaid.io/tag/compute-threshold",
+        "excerpt": "A compute threshold is a line in a law, measured in training operations, above which a model is covered. The common line today is 10²⁶…",
+        "posts": 0
+      },
+      {
+        "name": "Safety & Security",
+        "url": "https://forum.osaid.io/tag/safety-and-security",
+        "excerpt": "The real risks of AI and the policies that answer them: evaluations, audits, incident reporting, misuse and model security. We take safety…",
+        "posts": 0
+      },
+      {
+        "name": "Competition & Markets",
+        "url": "https://forum.osaid.io/tag/competition-and-markets",
+        "excerpt": "Prices, market power, lock-in and antitrust in AI. How open models act as a competitive floor, who controls the layers from chips to…",
+        "posts": 0
+      },
+      {
+        "name": "Third-party audit",
+        "url": "https://forum.osaid.io/tag/third-party-audit",
+        "excerpt": "A third-party audit (or independent verification) is a review of an AI developer's safety practices by an outside organization. Recent…",
+        "posts": 0
+      },
+      {
+        "name": "Open-source AI",
+        "url": "https://forum.osaid.io/tag/open-source-ai",
+        "excerpt": "Fact. Under the Open Source Initiative's Open Source AI Definition 1.0 (2024), an AI system is open source only if it grants the freedoms…",
+        "posts": 0
+      }
+    ],
     "index": {
+      "frontier-act": "FRONTIER Act (H.R. 9925)",
+      "compute-threshold": "Compute threshold",
+      "safety-and-security": "Safety & Security",
+      "competition-and-markets": "Competition & Markets",
+      "third-party-audit": "Third-party audit",
+      "open-source-ai": "Open-source AI",
+      "model-weights": "Model weights",
+      "fine-tuning": "Fine-tuning",
+      "federal-preemption": "Federal preemption",
+      "building-with-open-models": "Building with Open Models",
+      "legislation-and-policy": "Legislation & Policy",
+      "illinois-sb-315": "Illinois SB 315 (AI Safety Measures Act)",
+      "frontier-model": "Frontier model",
+      "regulatory-capture": "Regulatory capture",
+      "open-models": "Open Models",
+      "community": "Community",
+      "open-weights": "Open weights",
+      "inference": "Inference",
       "what-s-a-wikitag": "What's a Wikitag?"
     }
   }
