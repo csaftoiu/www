@@ -99,8 +99,10 @@ initial state before that endpoint confirms the session.
 
 Release the shared provider without the redirect tour before activating this
 Website version. Old `/auth/osai/login` and `/auth/osai/logout` URLs redirect
-to the shared provider via the Worker. Old callback and session URLs return
-410. The Worker needs only the public `OSAI_AUTH_URL` variable. The legacy Node
+to the shared provider via the Worker. The old callback returns 410. The old
+session URL always returns a signed-out response and expires the obsolete
+website cookie so open pages clear their old account controls on refresh.
+The Worker needs only the public `OSAI_AUTH_URL` variable. The legacy Node
 server uses its own OAuth client and settings.
 
 The Worker config maps the `osaid.io/*` Route to this Worker. Before release,
