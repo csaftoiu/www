@@ -1,6 +1,0 @@
-# OSAI Defense: everything here is public and meant to be read, cited and shared.
-# Search engines and AI answer engines are welcome.
-User-agent: *
-Allow: /
-
-Sitemap: https://osai-defense.zapto.org/sitemap-index.xml
